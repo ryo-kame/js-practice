@@ -6,64 +6,64 @@
     <title>JavaScript 基礎 - 関数</title>
     <style>
         body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #f5f5f5;
+            font-family: 'Helvetica Neue', Arial, sans-serif
+            max-width: 800px
+            margin: 0 auto
+            padding: 20px
+            background-color: #f5f5f5
         }
         .container {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: white
+            padding: 30px
+            border-radius: 10px
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1)
         }
         h1 { color: #2c3e50; border-bottom: 3px solid #f39c12; padding-bottom: 10px; }
         h2 { color: #34495e; margin-top: 30px; }
         .code-block {
-            background: #2c3e50;
-            color: #ecf0f1;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 10px 0;
-            overflow-x: auto;
+            background: #2c3e50
+            color: #ecf0f1
+            padding: 15px
+            border-radius: 5px
+            margin: 10px 0
+            overflow-x: auto
         }
         .output {
-            background: #e8f5e8;
-            border-left: 4px solid #27ae60;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 0 5px 5px 0;
+            background: #e8f5e8
+            border-left: 4px solid #27ae60
+            padding: 10px
+            margin: 10px 0
+            border-radius: 0 5px 5px 0
         }
         .exercise {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 5px 5px 0;
+            background: #fff3cd
+            border-left: 4px solid #ffc107
+            padding: 15px
+            margin: 20px 0
+            border-radius: 0 5px 5px 0
         }
         .input-group {
-            margin: 10px 0;
+            margin: 10px 0
         }
         .input-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
+            display: block
+            margin-bottom: 5px
+            font-weight: bold
         }
         .input-group input {
-            padding: 8px;
-            border: 2px solid #ddd;
-            border-radius: 4px;
-            width: 200px;
+            padding: 8px
+            border: 2px solid #ddd
+            border-radius: 4px
+            width: 200px
         }
         button {
-            background: #f39c12;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            margin: 5px;
+            background: #f39c12
+            color: white
+            padding: 10px 20px
+            border: none
+            border-radius: 5px
+            cursor: pointer
+            margin: 5px
         }
         button:hover { background: #e67e22; }
         .nav-button { background: #27ae60; }
@@ -87,17 +87,21 @@
         <p>関数は<strong>処理をまとめて名前を付けたもの</strong>です。<br>
         「材料を入れて、何かを作って、結果を返す」工場のようなものと考えると分かりやすいです。</p>
 
+        <h2>📌 セミコロンについて</h2>
+        <p>JavaScriptでは<strong>セミコロン（;）の使用は任意</strong>です。自動セミコロン挿入（ASI）により、改行で文の終了を判断できます。<br>
+        このコースでは、初学者にとって読みやすい<strong>改行区切り</strong>の記法を使用しています。</p>
+
         <h2>📝 関数の基本</h2>
         
         <h3>1. 基本の関数定義</h3>
         <div class="code-block">
 // 関数の定義
 function sayHello() {
-    console.log("こんにちは！");
+    console.log("こんにちは！")
 }
 
 // 関数の呼び出し
-sayHello();
+sayHello()
 // 実行結果: こんにちは！
         </div>
         
@@ -105,7 +109,7 @@ sayHello();
         <div class="code-block">
 // 名前を受け取って挨拶する関数
 function greet(name) {
-    console.log(`こんにちは、${name}さん！`);
+    console.log(`こんにちは、${name}さん！`)
 }
 
 // 関数の呼び出し
@@ -117,62 +121,62 @@ greet("佐藤"); // 実行結果: こんにちは、佐藤さん！
         <div class="code-block">
 // 二つの数値を足し算する関数
 function add(a, b) {
-    let result = a + b;
-    console.log(`${a} + ${b} = ${result}`);
-    return result; // 結果を返す
+    let result = a + b
+    console.log(`${a} + ${b} = ${result}`)
+    return result // 結果を返す
 }
 
 // 関数の呼び出し
-let sum = add(10, 5); // 実行結果: 10 + 5 = 15
-console.log("合計:", sum); // 実行結果: 合計: 15
+let sum = add(10, 5) // 実行結果: 10 + 5 = 15
+console.log("合計:", sum) // 実行結果: 合計: 15
         </div>
 
         <h2>↩️ 戻り値のある関数</h2>
         <div class="code-block">
 // 面積を計算する関数
 function calculateArea(width, height) {
-    return width * height;
+    return width * height
 }
 
 // 円の面積を計算する関数
 function calculateCircleArea(radius) {
-    return Math.PI * radius * radius;
+    return Math.PI * radius * radius
 }
 
 // 使用例
-let rectangleArea = calculateArea(5, 3);
-let circleArea = calculateCircleArea(4);
+let rectangleArea = calculateArea(5, 3)
+let circleArea = calculateCircleArea(4)
 
-console.log("四角形の面積:", rectangleArea); // 15
-console.log("円の面積:", circleArea.toFixed(2)); // 50.27
+console.log("四角形の面積:", rectangleArea) // 15
+console.log("円の面積:", circleArea.toFixed(2)) // 50.27
         </div>
 
         <h2>🏹 アロー関数</h2>
         <div class="code-block">
 // 従来の関数
 function multiply(a, b) {
-    return a * b;
+    return a * b
 }
 
 // アロー関数（同じ機能）
 const multiplyArrow = (a, b) => {
-    return a * b;
+    return a * b
 }
 
 // さらに短縮形
-const multiplyShort = (a, b) => a * b;
+const multiplyShort = (a, b) => a * b
 
 // 引数が一つの場合
-const square = x => x * x;
+const square = x => x * x
 
 // 引数がない場合
-const getCurrentTime = () => new Date().toLocaleTimeString();
+const getCurrentTime = () => new Date().toLocaleTimeString()
 
-console.log(multiply(4, 3));      // 12
-console.log(multiplyArrow(4, 3)); // 12
-console.log(multiplyShort(4, 3)); // 12
-console.log(square(5));           // 25
-console.log(getCurrentTime());    // 現在の時刻
+console.log(multiply(4, 3))      // 12
+console.log(multiplyArrow(4, 3)) // 12
+console.log(multiplyShort(4, 3)) // 12
+console.log(square(5))           // 25
+console.log(getCurrentTime())    // 現在の時刻
         </div>
 
         <h2>🎯 スコープ（変数の有効範囲）</h2>
@@ -186,7 +190,7 @@ function demonstrateScope() {
     console.log(localVariable);   // アクセス可能
 }
 
-demonstrateScope();
+demonstrateScope()
 console.log(globalVariable);  // アクセス可能
 // console.log(localVariable); // エラー: 関数外からはアクセス不可
         </div>
@@ -230,30 +234,30 @@ console.log(globalVariable);  // アクセス可能
 // ❌ よくある間違い
 function badFunction() {
     return "結果"; // returnの後のコードは実行されない
-    console.log("これは実行されない");
+    console.log("これは実行されない")
 }
 
 // ❌ 引数の数が合わない
 function needsTwoArgs(a, b) {
-    return a + b;
+    return a + b
 }
 needsTwoArgs(5); // bがundefinedになる
 
 // ✅ 正しい書き方（デフォルト引数）
 function goodFunction(a, b = 0) { // bのデフォルト値を0に設定
-    return a + b;
+    return a + b
 }
 
 // ❌ アロー関数でのthisの問題
 const obj = {
     name: "オブジェクト",
     traditionalFunction: function() {
-        console.log(this.name); // "オブジェクト"
+        console.log(this.name) // "オブジェクト"
     },
     arrowFunction: () => {
-        console.log(this.name); // undefined（thisが異なる）
+        console.log(this.name) // undefined（thisが異なる）
     }
-};
+}
         </div>
 
         <div style="display: flex; justify-content: space-between; margin-top: 30px;">

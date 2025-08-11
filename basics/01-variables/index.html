@@ -6,50 +6,50 @@
     <title>JavaScript 基礎 - 変数とデータ型</title>
     <style>
         body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #f5f5f5;
+            font-family: 'Helvetica Neue', Arial, sans-serif
+            max-width: 800px
+            margin: 0 auto
+            padding: 20px
+            background-color: #f5f5f5
         }
         .container {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: white
+            padding: 30px
+            border-radius: 10px
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1)
         }
         h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
         h2 { color: #34495e; margin-top: 30px; }
         .code-block {
-            background: #2c3e50;
-            color: #ecf0f1;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 10px 0;
-            overflow-x: auto;
+            background: #2c3e50
+            color: #ecf0f1
+            padding: 15px
+            border-radius: 5px
+            margin: 10px 0
+            overflow-x: auto
         }
         .output {
-            background: #e8f5e8;
-            border-left: 4px solid #27ae60;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 0 5px 5px 0;
+            background: #e8f5e8
+            border-left: 4px solid #27ae60
+            padding: 10px
+            margin: 10px 0
+            border-radius: 0 5px 5px 0
         }
         .exercise {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 5px 5px 0;
+            background: #fff3cd
+            border-left: 4px solid #ffc107
+            padding: 15px
+            margin: 20px 0
+            border-radius: 0 5px 5px 0
         }
         button {
-            background: #3498db;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            margin: 5px;
+            background: #3498db
+            color: white
+            padding: 10px 20px
+            border: none
+            border-radius: 5px
+            cursor: pointer
+            margin: 5px
         }
         button:hover { background: #2980b9; }
     </style>
@@ -69,74 +69,78 @@
         <h2>💡 変数とは？</h2>
         <p>変数は<strong>データを格納する箱</strong>のようなものです。箱に名前を付けて、後でその名前を使ってデータを取り出すことができます。</p>
 
+        <h2>📌 セミコロンについて</h2>
+        <p>JavaScriptでは<strong>セミコロン（;）の使用は任意</strong>です。自動セミコロン挿入（ASI）により、改行で文の終了を判断できます。<br>
+        このコースでは、初学者にとって読みやすい<strong>改行区切り</strong>の記法を使用しています。</p>
+
         <h2>📝 変数の宣言方法</h2>
         
         <h3>1. let（推奨）</h3>
         <div class="code-block">
-let userName = "田中太郎";
-let age = 25;
-console.log(userName); // 田中太郎
-console.log(age);      // 25
+let userName = "田中太郎"
+let age = 25
+console.log(userName) // 田中太郎
+console.log(age)      // 25
         </div>
         
         <h3>2. const（定数 - 変更不可）</h3>
         <div class="code-block">
-const PI = 3.14159;
-const siteName = "私のサイト";
-console.log(PI);       // 3.14159
-console.log(siteName); // 私のサイト
+const PI = 3.14159
+const siteName = "私のサイト"
+console.log(PI)       // 3.14159
+console.log(siteName) // 私のサイト
         </div>
         
         <h3>3. var（古い書き方 - 使用非推奨）</h3>
         <div class="code-block">
-var oldVariable = "古い書き方";
-console.log(oldVariable); // 古い書き方
+var oldVariable = "古い書き方"
+console.log(oldVariable) // 古い書き方
         </div>
 
         <h2>🔢 データ型の種類</h2>
         
         <h3>文字列（String）</h3>
         <div class="code-block">
-let message = "こんにちは！";
-let name = '山田花子';
-let template = `私の名前は${name}です。`;
+let message = "こんにちは！"
+let name = '山田花子'
+let template = `私の名前は${name}です。`
 
-console.log(message);  // こんにちは！
-console.log(name);     // 山田花子
-console.log(template); // 私の名前は山田花子です。
+console.log(message)  // こんにちは！
+console.log(name)     // 山田花子
+console.log(template) // 私の名前は山田花子です。
         </div>
         
         <h3>数値（Number）</h3>
         <div class="code-block">
-let score = 85;
-let price = 1500.50;
-let negative = -10;
+let score = 85
+let price = 1500.50
+let negative = -10
 
-console.log(score);    // 85
-console.log(price);    // 1500.5
-console.log(negative); // -10
+console.log(score)    // 85
+console.log(price)    // 1500.5
+console.log(negative) // -10
         </div>
         
         <h3>真偽値（Boolean）</h3>
         <div class="code-block">
-let isStudent = true;
-let hasLicense = false;
+let isStudent = true
+let hasLicense = false
 
-console.log(isStudent);  // true
-console.log(hasLicense); // false
+console.log(isStudent)  // true
+console.log(hasLicense) // false
         </div>
 
         <h2>🏷️ 変数の命名規則</h2>
         <div class="code-block">
 // ✅ 良い例
-let userName = "田中";      // キャメルケース
-let userAge = 20;          // 英語で意味が分かる
-let isLoggedIn = true;     // 真偽値にはis～を付ける
+let userName = "田中"      // キャメルケース
+let userAge = 20          // 英語で意味が分かる
+let isLoggedIn = true     // 真偽値にはis～を付ける
 
 // ❌ 悪い例
-let a = "田中";            // 何の変数か分からない
-let user-name = "田中";    // ハイフンは使えない
-let 1st = "最初";          // 数字から始められない
+let a = "田中"            // 何の変数か分からない
+let user-name = "田中"    // ハイフンは使えない（構文エラー）
+let 1st = "最初"          // 数字から始められない（構文エラー）
         </div>
 
         <h2>🔍 実際に試してみよう！</h2>
@@ -155,14 +159,14 @@ let 1st = "最初";          // 数字から始められない
         <h2>❗ よくあるエラーと対処法</h2>
         <div class="code-block">
 // エラー例1: 未定義の変数を使用
-console.log(undefinedVariable); // ReferenceError
+console.log(undefinedVariable) // ReferenceError
 
 // エラー例2: constの値を変更
-const fixedValue = 100;
-fixedValue = 200; // TypeError
+const fixedValue = 100
+fixedValue = 200 // TypeError
 
 // エラー例3: 無効な変数名
-let 123invalid = "エラー"; // SyntaxError
+let 123invalid = "エラー" // SyntaxError
         </div>
 
         <div style="text-align: center; margin-top: 30px;">

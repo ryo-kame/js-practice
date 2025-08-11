@@ -6,64 +6,64 @@
     <title>JavaScript 基礎 - 条件分岐</title>
     <style>
         body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #f5f5f5;
+            font-family: 'Helvetica Neue', Arial, sans-serif
+            max-width: 800px
+            margin: 0 auto
+            padding: 20px
+            background-color: #f5f5f5
         }
         .container {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: white
+            padding: 30px
+            border-radius: 10px
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1)
         }
         h1 { color: #2c3e50; border-bottom: 3px solid #e74c3c; padding-bottom: 10px; }
         h2 { color: #34495e; margin-top: 30px; }
         .code-block {
-            background: #2c3e50;
-            color: #ecf0f1;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 10px 0;
-            overflow-x: auto;
+            background: #2c3e50
+            color: #ecf0f1
+            padding: 15px
+            border-radius: 5px
+            margin: 10px 0
+            overflow-x: auto
         }
         .output {
-            background: #e8f5e8;
-            border-left: 4px solid #27ae60;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 0 5px 5px 0;
+            background: #e8f5e8
+            border-left: 4px solid #27ae60
+            padding: 10px
+            margin: 10px 0
+            border-radius: 0 5px 5px 0
         }
         .exercise {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 5px 5px 0;
+            background: #fff3cd
+            border-left: 4px solid #ffc107
+            padding: 15px
+            margin: 20px 0
+            border-radius: 0 5px 5px 0
         }
         .input-group {
-            margin: 10px 0;
+            margin: 10px 0
         }
         .input-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
+            display: block
+            margin-bottom: 5px
+            font-weight: bold
         }
         .input-group input, .input-group select {
-            padding: 8px;
-            border: 2px solid #ddd;
-            border-radius: 4px;
-            width: 200px;
+            padding: 8px
+            border: 2px solid #ddd
+            border-radius: 4px
+            width: 200px
         }
         button {
-            background: #e74c3c;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            margin: 5px;
+            background: #e74c3c
+            color: white
+            padding: 10px 20px
+            border: none
+            border-radius: 5px
+            cursor: pointer
+            margin: 5px
         }
         button:hover { background: #c0392b; }
         .nav-button { background: #27ae60; }
@@ -87,50 +87,54 @@
         <p>条件分岐は<strong>「もし〜なら〜する」</strong>という処理の流れを作ります。<br>
         日常生活でも「雨が降ったら傘を持つ」「お金があったら買い物をする」など、条件によって行動を変えていますね。</p>
 
+        <h2>📌 セミコロンについて</h2>
+        <p>JavaScriptでは<strong>セミコロン（;）の使用は任意</strong>です。自動セミコロン挿入（ASI）により、改行で文の終了を判断できます。<br>
+        このコースでは、初学者にとって読みやすい<strong>改行区切り</strong>の記法を使用しています。</p>
+
         <h2>📝 if文の基本</h2>
         
         <h3>1. 基本のif文</h3>
         <div class="code-block">
-let age = 18;
+let age = 18
 
 if (age >= 18) {
-    console.log("成人です");
+    console.log("成人です")
 }
 // 実行結果: 成人です
         </div>
         
         <h3>2. if-else文</h3>
         <div class="code-block">
-let weather = "雨";
+let weather = "雨"
 
 if (weather === "晴れ") {
-    console.log("散歩に行きましょう！");
+    console.log("散歩に行きましょう！")
 } else {
-    console.log("家で読書をしましょう");
+    console.log("家で読書をしましょう")
 }
 // 実行結果: 家で読書をしましょう
         </div>
         
         <h3>3. if-else if-else文</h3>
         <div class="code-block">
-let score = 85;
+let score = 85
 
 if (score >= 90) {
-    console.log("優秀！");
+    console.log("優秀！")
 } else if (score >= 70) {
-    console.log("良好！");
+    console.log("良好！")
 } else if (score >= 60) {
-    console.log("及第点");
+    console.log("及第点")
 } else {
-    console.log("もう少し頑張りましょう");
+    console.log("もう少し頑張りましょう")
 }
 // 実行結果: 良好！
         </div>
 
         <h2>🔢 比較演算子</h2>
         <div class="code-block">
-let a = 10;
-let b = 20;
+let a = 10
+let b = 20
 
 console.log(a === b);  // false (等しい)
 console.log(a !== b);  // true  (等しくない)
@@ -142,49 +146,49 @@ console.log(a >= b);   // false (以上)
 
         <h2>🧮 論理演算子</h2>
         <div class="code-block">
-let age = 25;
-let hasLicense = true;
+let age = 25
+let hasLicense = true
 
 // AND演算子（&&）- 両方とも真の場合のみ真
 if (age >= 18 && hasLicense) {
-    console.log("運転できます");
+    console.log("運転できます")
 }
 
 // OR演算子（||）- どちらか一方が真なら真
-let isWeekend = true;
-let isHoliday = false;
+let isWeekend = true
+let isHoliday = false
 
 if (isWeekend || isHoliday) {
-    console.log("お休みです");
+    console.log("お休みです")
 }
 
 // NOT演算子（!）- 真偽値を反転
-let isRaining = false;
+let isRaining = false
 if (!isRaining) {
-    console.log("外に出かけられます");
+    console.log("外に出かけられます")
 }
         </div>
 
         <h2>🎛️ switch文</h2>
         <div class="code-block">
-let dayOfWeek = 3; // 0:日曜日, 1:月曜日...
+let dayOfWeek = 3 // 0:日曜日, 1:月曜日...
 
 switch (dayOfWeek) {
     case 0:
-        console.log("日曜日");
-        break;
+        console.log("日曜日")
+        break
     case 1:
-        console.log("月曜日");
-        break;
+        console.log("月曜日")
+        break
     case 2:
-        console.log("火曜日");
-        break;
+        console.log("火曜日")
+        break
     case 3:
-        console.log("水曜日");
-        break;
+        console.log("水曜日")
+        break
     default:
-        console.log("その他の曜日");
-        break;
+        console.log("その他の曜日")
+        break
 }
 // 実行結果: 水曜日
         </div>
@@ -230,26 +234,26 @@ switch (dayOfWeek) {
         <h2>❗ よくあるエラーと注意点</h2>
         <div class="code-block">
 // ❌ よくある間違い
-let number = "10";
+let number = "10"
 if (number == 10) {  // == は型変換を行う（非推奨）
-    console.log("10です");
+    console.log("10です")
 }
 
 // ✅ 正しい書き方
-let number = "10";
+let number = "10"
 if (number === "10") {  // === は厳密比較（推奨）
-    console.log("文字列の10です");
+    console.log("文字列の10です")
 }
 
 // ❌ switch文でbreakを忘れる
-let grade = "A";
+let grade = "A"
 switch (grade) {
     case "A":
-        console.log("優秀");
+        console.log("優秀")
         // break; を忘れると下のcaseも実行される
     case "B":
-        console.log("良好");
-        break;
+        console.log("良好")
+        break
 }
         </div>
 
