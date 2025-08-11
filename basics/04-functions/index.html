@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 基礎 - 関数</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; border-bottom: 3px solid #f39c12; padding-bottom: 10px; }
+        h2 { color: #34495e; margin-top: 30px; }
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .output {
+            background: #e8f5e8;
+            border-left: 4px solid #27ae60;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .exercise {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .input-group {
+            margin: 10px 0;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .input-group input {
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+        }
+        button {
+            background: #f39c12;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #e67e22; }
+        .nav-button { background: #27ae60; }
+        .nav-button:hover { background: #219a52; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 JavaScript 基礎講座 - 第4章: 関数</h1>
+        
+        <h2>🎯 学習目標</h2>
+        <ul>
+            <li>関数の基本的な定義と呼び出し方を理解する</li>
+            <li>引数と戻り値の概念を学ぶ</li>
+            <li>アロー関数の書き方を覚える</li>
+            <li>スコープの概念を理解する</li>
+            <li>実用的な関数を作成できるようになる</li>
+        </ul>
+
+        <h2>💡 関数とは？</h2>
+        <p>関数は<strong>処理をまとめて名前を付けたもの</strong>です。<br>
+        「材料を入れて、何かを作って、結果を返す」工場のようなものと考えると分かりやすいです。</p>
+
+        <h2>📝 関数の基本</h2>
+        
+        <h3>1. 基本の関数定義</h3>
+        <div class="code-block">
+// 関数の定義
+function sayHello() {
+    console.log("こんにちは！");
+}
+
+// 関数の呼び出し
+sayHello();
+// 実行結果: こんにちは！
+        </div>
+        
+        <h3>2. 引数を持つ関数</h3>
+        <div class="code-block">
+// 名前を受け取って挨拶する関数
+function greet(name) {
+    console.log(`こんにちは、${name}さん！`);
+}
+
+// 関数の呼び出し
+greet("田中"); // 実行結果: こんにちは、田中さん！
+greet("佐藤"); // 実行結果: こんにちは、佐藤さん！
+        </div>
+        
+        <h3>3. 複数の引数を持つ関数</h3>
+        <div class="code-block">
+// 二つの数値を足し算する関数
+function add(a, b) {
+    let result = a + b;
+    console.log(`${a} + ${b} = ${result}`);
+    return result; // 結果を返す
+}
+
+// 関数の呼び出し
+let sum = add(10, 5); // 実行結果: 10 + 5 = 15
+console.log("合計:", sum); // 実行結果: 合計: 15
+        </div>
+
+        <h2>↩️ 戻り値のある関数</h2>
+        <div class="code-block">
+// 面積を計算する関数
+function calculateArea(width, height) {
+    return width * height;
+}
+
+// 円の面積を計算する関数
+function calculateCircleArea(radius) {
+    return Math.PI * radius * radius;
+}
+
+// 使用例
+let rectangleArea = calculateArea(5, 3);
+let circleArea = calculateCircleArea(4);
+
+console.log("四角形の面積:", rectangleArea); // 15
+console.log("円の面積:", circleArea.toFixed(2)); // 50.27
+        </div>
+
+        <h2>🏹 アロー関数</h2>
+        <div class="code-block">
+// 従来の関数
+function multiply(a, b) {
+    return a * b;
+}
+
+// アロー関数（同じ機能）
+const multiplyArrow = (a, b) => {
+    return a * b;
+}
+
+// さらに短縮形
+const multiplyShort = (a, b) => a * b;
+
+// 引数が一つの場合
+const square = x => x * x;
+
+// 引数がない場合
+const getCurrentTime = () => new Date().toLocaleTimeString();
+
+console.log(multiply(4, 3));      // 12
+console.log(multiplyArrow(4, 3)); // 12
+console.log(multiplyShort(4, 3)); // 12
+console.log(square(5));           // 25
+console.log(getCurrentTime());    // 現在の時刻
+        </div>
+
+        <h2>🎯 スコープ（変数の有効範囲）</h2>
+        <div class="code-block">
+let globalVariable = "グローバル変数"; // どこからでもアクセス可能
+
+function demonstrateScope() {
+    let localVariable = "ローカル変数"; // 関数内でのみアクセス可能
+    
+    console.log(globalVariable);  // アクセス可能
+    console.log(localVariable);   // アクセス可能
+}
+
+demonstrateScope();
+console.log(globalVariable);  // アクセス可能
+// console.log(localVariable); // エラー: 関数外からはアクセス不可
+        </div>
+
+        <h2>🔍 実際に試してみよう！</h2>
+        <div class="exercise">
+            <h3>インタラクティブな関数練習</h3>
+            
+            <div class="input-group">
+                <label for="nameInput">お名前を入力:</label>
+                <input type="text" id="nameInput" placeholder="例: 山田太郎">
+                <button onclick="personalGreeting()">挨拶関数</button>
+            </div>
+
+            <div class="input-group">
+                <label for="num1Input">数値1:</label>
+                <input type="number" id="num1Input" placeholder="例: 10">
+                <label for="num2Input">数値2:</label>
+                <input type="number" id="num2Input" placeholder="例: 5">
+                <button onclick="calculateOperations()">計算関数</button>
+            </div>
+
+            <div class="input-group">
+                <label for="tempInput">温度（摂氏）:</label>
+                <input type="number" id="tempInput" placeholder="例: 25">
+                <button onclick="convertTemperature()">温度変換関数</button>
+            </div>
+
+            <button onclick="demonstrateArrowFunctions()">アロー関数のデモ</button>
+            <button onclick="demonstrateScope()">スコープのデモ</button>
+            <button onclick="demonstratePracticalFunctions()">実用関数のデモ</button>
+        </div>
+
+        <div class="output" id="output">
+            <h3>実行結果がここに表示されます</h3>
+            <p>上のボタンをクリックして、関数の動作を確認してみましょう！</p>
+        </div>
+
+        <h2>❗ よくあるエラーと注意点</h2>
+        <div class="code-block">
+// ❌ よくある間違い
+function badFunction() {
+    return "結果"; // returnの後のコードは実行されない
+    console.log("これは実行されない");
+}
+
+// ❌ 引数の数が合わない
+function needsTwoArgs(a, b) {
+    return a + b;
+}
+needsTwoArgs(5); // bがundefinedになる
+
+// ✅ 正しい書き方（デフォルト引数）
+function goodFunction(a, b = 0) { // bのデフォルト値を0に設定
+    return a + b;
+}
+
+// ❌ アロー関数でのthisの問題
+const obj = {
+    name: "オブジェクト",
+    traditionalFunction: function() {
+        console.log(this.name); // "オブジェクト"
+    },
+    arrowFunction: () => {
+        console.log(this.name); // undefined（thisが異なる）
+    }
+};
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+            <a href="../03-loops/index.html" style="text-decoration: none;">
+                <button class="nav-button">← 前へ: ループ処理</button>
+            </a>
+            <a href="../05-objects-arrays/index.html" style="text-decoration: none;">
+                <button class="nav-button">次へ: オブジェクトと配列 →</button>
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
